@@ -50,6 +50,8 @@ class WordPressClient:
         data = json.dumps(payload).encode("utf-8") if payload is not None else None
         request = Request(self.api + path, data=data, method=method)
         request.add_header("Content-Type", "application/json")
+        request.add_header('User-Agent','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36')
+        request.add_header('Accept','application/json')
         if self.username and self.app_password:
             token = base64.b64encode((self.username + ":" + self.app_password).encode("utf-8")).decode("ascii")
             request.add_header("Authorization", "Basic " + token)
